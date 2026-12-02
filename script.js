@@ -25,7 +25,7 @@ function iniciar() {
 function parar(){
     clearInterval(intervalo);
     intervalo = null;
-    segundos = 0;
+    segundos = 0  ;
     atualizar();
 }
 
