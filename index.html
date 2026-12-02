@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Calculadora</title>
+    <title>Bloco de notas</title>
     <style>
         body { 
             font-family: Arial, sans-serif; 
@@ -12,41 +12,30 @@
         input, button, textarea { 
             padding: 8px; 
         }
-        #visor { 
-            width: 222px; text-align: right; 
+        label, input, textarea { 
+            display: block; 
+            margin-bottom: 6px; 
         }
-        #teclado { 
-            display: grid; 
-            grid-template-columns: 
-            repeat(4, 1fr); 
-            width: 240px; 
-            gap: 4px; 
-            margin-top: 6px; }
+        input, textarea { 
+            box-sizing: border-box; 
+            width: min(100%, 350px); 
+        }
+        li { 
+            margin-bottom: 8px; 
+        }
     </style>
 </head>
 <body>
-    <h1>Calculadora</h1>
-    <input id="visor" aria-label="Visor" value="0" readonly>
-    <div id="teclado">
-        <button onclick="adicionar('7')">7</button>
-        <button onclick="adicionar('8')">8</button>
-        <button onclick="adicionar('9')">9</button>
-        <button onclick="adicionar('/')">÷</button>
-        <button onclick="adicionar('4')">4</button>
-        <button onclick="adicionar('5')">5</button>
-        <button onclick="adicionar('6')">6</button>
-        <button onclick="adicionar('*')">×</button>
-        <button onclick="adicionar('1')">1</button>
-        <button onclick="adicionar('2')">2</button>
-        <button onclick="adicionar('3')">3</button>
-        <button onclick="adicionar('-')">−</button>
-        <button onclick="adicionar('0')">0</button>
-        <button onclick="adicionar('.')">.</button>
-        <button onclick="calcular()">=</button>
-        <button onclick="adicionar('+')">+</button>
-        <button onclick="limpar()">C</button>
-    </div>
+    <h1>Bloco de notas</h1>
+    <label for="titulo">Título</label>
+    <input id="titulo">
+    <label for="conteudo">Conteúdo</label>
+    <textarea id="conteudo" rows="5"></textarea>
+    <button onclick="salvarNota()">Salvar</button>
+    <button onclick="novaNota()">Nova nota</button>
     <p id="mensagem" aria-live="polite"></p>
+    <h2>Notas salvas</h2>
+    <ul id="lista"></ul>
     <script src="script.js"></script>
 </body>
 </html>
