@@ -1,11 +1,50 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Busca de filmes</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 24px;
+        }
+
+        label,input {
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        input,button {
+            padding: 8px;
+        }
+
+        article {
+            border-bottom: 1px solid #ccc;
+            padding: 12px 0;
+        }
+
+        img {
+            width: 100px;
+            height: auto;
+        }
+    </style>
 </head>
 <body>
-    
+    <h1>Busca de filmes</h1>
+
+    <label for="chave">Chave da OMDb</label>
+    <input id="chave" type="password">
+
+    <label for="titulo">Título do filme</label>
+    <input id="titulo" type="search">
+
+    <button onclick="buscarFilmes()">Buscar</button>
+
+    <p id="mensagem" aria-live="polite"></p>
+    <section id="resultados" aria-label="Resultados"></section>
+
+    <script src="script.js"></script>
 </body>
 </html>
